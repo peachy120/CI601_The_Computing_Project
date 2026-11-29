@@ -29,7 +29,7 @@ ADD CONSTRAINT FK_tier_tMember FOREIGN KEY (tier) REFERENCES tTier (tier);
 -- tFloor --
 CREATE TABLE tFloor (
     floor          INT PRIMARY KEY,
-    for            ENUM("CAT", "DOG") DEFAULT "CAT" NOT NULL,
+    floorfor       ENUM("CAT", "DOG") DEFAULT "CAT" NOT NULL,
     capacity       INT NOT NULL,
     accessibility  ENUM("WHEEL-CHAIR-FRIENDLY", "ELDERLY-FRIENDLY", "WHEEL-ELDERLY-FRIENDLY", "NONE") DEFAULT "NONE" NOT NULL,
     price          DECIMAL(10,2) NOT NULL
@@ -63,29 +63,33 @@ ALTER TABLE tTable
 ADD CONSTRAINT FK_roomID_tTable FOREIGN KEY (roomID) REFERENCES tRoom (roomID);
 
 -- Making floor as Foreign Key --
-ALTER TABLE tFloor
+ALTER TABLE tTable
 ADD CONSTRAINT FK_floor_tTable FOREIGN KEY (floor) REFERENCES tFloor (floor);
 
 -- tBooking --
 CREATE TABLE tBooking (
     bookingID        INT PRIMARY KEY AUTO_INCREMENT,
-    memberID         INT NOT NULL,
+    memberID         INT,
     tableID          INT,
     roomID           INT,
-    Floor            INT,
+    floor            INT,
     confirmStaffID   INT,
+    name             VARCHAR(255),
+    tel              VARCHAR(20),
+    email            VARCHAR(255),
     date             DATE NOT NULL,
     startTime        TIME NOT NULL,
     endTime          TIME,
     type             ENUM("TABLE", "ROOM", "FLOOR") DEFAULT "TABLE" NOT NULL,
-    with             ENUM("CAT", "DOG") DEFAULT "CAT" NOT NULL,
+    bookingWith      ENUM("CAT", "DOG") DEFAULT "CAT" NOT NULL,
     guestNo_minor    INT NOT NULL,
     guestNo_adult    INT NOT NULL,
     guestNo_elderly  INT NOT NULL,
     guestNo_total    INT NOT NULL,
     hasWheelchair    ENUM("YES", "NO") DEFAULT "NO" NOT NULL,
+    tableType        ENUM("TABLE", "FLOOR", "HIGH-TOP", "EITHER") DEFAULT "TABLE" NOT NULL,
     description      LONGTEXT NOT NULL,
-    theme            ENUM("BIRTHDAY", "GRADUATE", "FAREWELL", "REUNION", "OTHER") DEFAULT "BIRTHDAY" NOT NULL,
+    theme            ENUM("BIRTHDAY", "GRADUATE", "FAREWELL", "REUNION", "OTHER") DEFAULT "BIRTHDAY",
     status           ENUM("PENDING", "CONFIRM", "COMPLETE", "CANCELLED", "ON-REQUEST") DEFAULT "PENDING" NOT NULL,
     madeDate         DATE NOT NULL,
     madetime         TIME NOT NULL,

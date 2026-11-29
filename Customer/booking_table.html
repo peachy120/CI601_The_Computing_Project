@@ -6,6 +6,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="css/stylesheet1.css" rel="stylesheet" type="text/css">
+        <link href="css/booking.css" rel="stylesheet" type="text/css">
         <link href="css/form.css" rel="stylesheet" type="text/css">
         <link href="css/calendar.css" rel="stylesheet" type="text/css">
         <link href="css/booking_table.css" rel="stylesheet" type="text/css">
@@ -91,21 +92,47 @@
 
                         </div><!--class="booking_calendar"-->
 
+                        <div class="time_slot">
+                            <div id="booking_table_timeSlot"></div><!--id="booking_table_timeSlot"-->
+                        </div><!--class="time_slot"-->
+
                         <div class="booking_remain_number">
                             <p>Remaining available table with Cats: <span id="remain_table_with_cat"></span></p>
                             <p>Remaining available table with Dogs: <span id="remain_table_with_dog"></span></p>
                         </div><!--id="booking_remain_number"-->
-                        <script src="js/booking_calendar_table.js"></script>
                         
-                        <form id="booking_table_form"><!--action="php/booking_table.php" method="POST"-->
+                        <form id="booking_table_form" action="php/booking_table.php" method="POST"><!---->
+
+                            <div class="hide_when_login display" id="booking_table_non_member_question">
+
+                                <label for="booking_table_name">Name: </label>
+                                <input type="text" id="booking_table_name" name="booking_table_name">
+                                <span class="hint" id="hint_booking_table_name_empty"> ~ Please enter your name</span>
+
+                                <label for="booking_table_tel">Telephone: </label>
+                                <input type="tel" id="booking_table_tel" name="booking_table_tel">
+                                <span class="hint" id="hint_booking_table_tel_empty"> ~ Please enter your telephone number</span>
+                                <span class="hint" id="hint_booking_table_tel_short"> ~ Phone Number is too short, Please enter again</span>
+
+                                <label for="booking_table_emal">Email: </label>
+                                <input type="email" id="booking_table_email" name="booking_table_email">
+                                <span class="hint" id="hint_booking_table_email_empty"> ~ Please enter your email</span>
+                                <span class="hint" id="hint_booking_table_email_invalid"> ~ Email is invalid, Please enter a valid email</span>
+                                <span class="hint" id="hint_booking_table_email_short"> ~ Email is too short, Please enter again</span>
+
+                            </div><!--class="hide_when_login"-->
                             
                             <label for="booking_table_date">Date: </label>
-                            <input type="date" id="booking_table_date" name="booking_table_date">
-                            <span class="hint" id="hint_booking_table_date_empty"> ~ Please select a date</span>
-                            <span class="hint" id="hint_booking_table_date_invalid"> ~ Please select a valid date</span>
-                            <span class="hint" id="hint_booking_table_date_far"> ~ Please select a date within 2 month</span>
+                            <input type="hidden" id="booking_table_date" name="booking_table_date" value="">
+                            <span id="selected_booking_table_date"></span>
+                            <!--<input type="date" id="booking_table_date" name="booking_table_date">-->
+                            <span class="hint" id="hint_booking_table_date_empty"></span>
+                            <!--<span class="hint" id="hint_booking_table_date_invalid"> ~ Please select a valid date</span>-->
+                            <!--<span class="hint" id="hint_booking_table_date_far"> ~ Please select a date within 2 month</span>-->
 
                             <label for="booking_table_startTime">Start Time: </label>
+                            <!--<input type="hidden" id="booking_table_startTime" name="booking_table_startTime" value="">-->
+                            <!--<span id="selected_booking_table_startTime"></span>-->
                             <input type="time" id="booking_table_startTime" name="booking_table_startTime">
                             <span class="hint" id="hint_booking_table_startTime_empty"> ~ Please select a start time</span>
                             <span class="hint" id="hint_booking_table_startTime_invalid"> ~ Please select a time between 1000 and 1900</span>
@@ -142,15 +169,26 @@
                             </select>
                             <span class="hint" id="hint_booking_table_wheelchair_empty"> ~ Please select</span>
 
+                            <label for="booking_table_type">Do you have a preference of sitting area?</label>
+                            <div class="radio_option" id="booking_table_type">
+                                <label><input type="radio" name="booking_table_type" value="TABLE">Table</label>
+                                <label><input type="radio" class="safety_resaon display" id="booking_table_type_floor" name="booking_table_type" value="FLOOR">Floor</label>
+                                <label><input type="radio" class="safety_resaon display" id="booking_table_type_highTop" name="booking_table_type" value="HIGH-TOP">High top</label>
+                                <label><input type="radio" name="booking_table_type" value="EITHER">I don't mind, either is fine</label>
+                            </div>
+                            <span class="hint" id="hint_booking_table_type_empty"> ~ Please select, if you don't have a preference, pls select either is fine</span>
+                            <!--<label>For safety reasons and accessibility, we are not able to arrange any floor table to wheelchair and elderly user and any high top tables to wheelchair and elderly and minors</label>-->
+
                             <label for="booking_table_description" class="description">Description for the booking to make your visit experience better</label>
                             <textarea id="booking_table_description" name="booking_table_description"></textarea>
 
                             <label class="rules" class="checkbox_option"><input type="checkbox" id="booking_table_agree_rules" name="booking_table_agree_rules">I have read and understood all rules and promise to follow during the visit</label>
-                            <span class="hint rule" id="hint_booking_table_agree_rules_empty"> ~ Please check the box not agree all rules</span>
+                            <span class="hint rule" id="hint_booking_table_agree_rules_empty"> ~ Please check the box to agree all rules</span>
 
                             <button type="submit" id="booking_table_form_button">Book Table</button>
 
                         </form><!--id="booking_table_form"-->
+                        <script src="js/booking_calendar_table.js"></script>
                         <script src="js/booking_table.js"></script>
 
                     </div><!--class="content"-->

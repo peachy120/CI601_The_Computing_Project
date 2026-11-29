@@ -1,18 +1,42 @@
+let login = false;
 const bookingTableForm = document.querySelector("#booking_table_form");
 
+const bookingTableNonMemberQuestion = bookingTableForm.querySelector("#booking_table_non_member_question");
+
+fetch("../Customer/php/booking_table.php", {
+    credentials: "include"
+})
+    .then (response => response.json())
+    .then (data => {
+        if (data.error === "not_logged_in") {
+            console.log("not logged in");
+            login = false;
+            bookingTableNonMemberQuestion.classList.add("display");
+        } else {
+            console.log("member is logged in");
+            login = true;
+            bookingTableNonMemberQuestion.classList.remove("display");  
+        }
+    })
+
+const bookingName = bookingTableForm.querySelector("#booking_table_name");
+const bookingTel = bookingTableForm.querySelector("#booking_table_tel");
+const bookingEmail = bookingTableForm.querySelector("#booking_table_email");
 const bookingDate = bookingTableForm.querySelector("#booking_table_date");
 const bookingStartTime = bookingTableForm.querySelector("#booking_table_startTime");
-const bookingWith = bookingTableForm.querySelector("input[name='booking_table_with']:checked");
 const bookingMinorNo = bookingTableForm.querySelector("#booking_table_minor_no");
 const bookingAdultNo = bookingTableForm.querySelector("#booking_table_adult_no");
 const bookingElderlyNo = bookingTableForm.querySelector("#booking_table_elderly_no");
 const bookingWheelchair = bookingTableForm.querySelector("#booking_table_wheelchair");
 const bookingDescription = bookingTableForm.querySelector("#booking_table_description");
-const bookingAgreeRules = bookingTableForm.querySelector("input[name='booking_table_agree_rules']:checked");
 
+const hint_bookingName_empty = bookingTableForm.querySelector("#hint_booking_table_name_empty");
+const hint_bookingTel_empty = bookingTableForm.querySelector("#hint_booking_table_tel_empty");
+const hint_bookingTel_short = bookingTableForm.querySelector("#hint_booking_table_tel_short");
+const hint_bookingEmail_empty = bookingTableForm.querySelector("#hint_booking_table_email_empty");
+const hint_bookingEmail_invalid = bookingTableForm.querySelector("#hint_booking_table_email_invalid");
+const hint_bookingEmail_short = bookingTableForm.querySelector("#hint_booking_table_email_short");
 const hint_bookingDate_empty = bookingTableForm.querySelector("#hint_booking_table_date_empty");
-const hint_bookingDate_invalid = bookingTableForm.querySelector("#hint_booking_table_date_invalid");
-const hint_bookingDate_far = bookingTableForm.querySelector("#hint_booking_table_date_far");
 const hint_bookingStartTime_empty = bookingTableForm.querySelector("#hint_booking_table_startTime_empty");
 const hint_bookingStartTime_invalid = bookingTableForm.querySelector("#hint_booking_table_startTime_invalid");
 const hint_bookingWith_empty = bookingTableForm.querySelector("#hint_booking_table_with_empty");
@@ -24,52 +48,85 @@ const hint_bookingElderlyNo_empty = bookingTableForm.querySelector("#hint_bookin
 const hint_bookingElderlyNo_invalid = bookingTableForm.querySelector("#hint_booking_table_elderly_no_invalid");
 const hint_bookingNoAdultNoElderly = bookingTableForm.querySelector("#hint_booking_table_no_adult_elderly");
 const hint_bookingWheelchair_empty = bookingTableForm.querySelector("#hint_booking_table_wheelchair_empty");
+const hint_bookingType_empty = bookingTableForm.querySelector("#hint_booking_table_type_empty");
 const hint_bookingAgreeRules_empty = bookingTableForm.querySelector("#hint_booking_table_agree_rules_empty");
 
 const bookingTableFormButton = bookingTableForm.querySelector("#booking_table_form_button");
 
 bookingTableFormButton.addEventListener("click", function(e) {
 
-    e.preventDefault();   
+    e.preventDefault(e);   
 
-    date = bookingDate.value.trim();
-    startTime = bookingStartTime.value.trim();
+    const bookingWith = bookingTableForm.querySelector("input[name='booking_table_with']:checked");
+    const bookingType = bookingTableForm.querySelector("input[name='booking_table_type']:checked");
+    const bookingAgreeRules = bookingTableForm.querySelector("input[name='booking_table_agree_rules']:checked");
+
+    nameEntered = bookingName.value.trim();
+    tel = bookingTel.value.trim();
+    email = bookingEmail.value.trim();
+    date = bookingDate.value;
+    startTime = bookingStartTime.value;
     withSelected = bookingWith ? bookingWith : null;
     minorNo = bookingMinorNo.value;
     adultNo = bookingAdultNo.value;
     elderlyNo = bookingElderlyNo.value;
     wheelchair = bookingWheelchair.value.trim();
+    typeSelected = bookingType ? bookingType : null;
     description = bookingDescription.value.trim();
     agreeRules = bookingAgreeRules ? bookingAgreeRules : null;
 
     let dataOK = true;
+    
+    if (login === false) {
+        
+        if (nameEntered.length === 0) {
+            hint_bookingName_empty.classList.add("display");
+            dataOK = false;
+        } else {
+            hint_bookingName_empty.classList.remove("display");
+        }
 
-    const dateStr = new Date(date);
+        if (email.length === 0) {
+            hint_bookingEmail_empty.classList.add("display");
+            hint_bookingEmail_invalid.classList.remove("display");
+            hint_bookingEmail_short.classList.remove("display");
+            dataOK = false;
+        } else if (email.length !== 0 && email.length < 11) {
+            hint_bookingEmail_empty.classList.remove("display");
+            hint_bookingEmail_invalid.classList.remove("display");
+            hint_bookingEmail_short.classList.add("display");
+            dataOK = false;
+        } else if(email.indexOf("@") < 1) {
+            hint_bookingEmail_empty.classList.remove("display");
+            hint_bookingEmail_invalid.classList.add("display");
+            hint_bookingEmail_short.classList.remove("display");
+            dataOK = false;
+        } else {
+            hint_bookingEmail_empty.classList.remove("display");
+            hint_bookingEmail_invalid.classList.remove("display");
+            hint_bookingEmail_short.classList.remove("display");
+        }
 
-    const todayDate = new Date();
+        if (tel.length === 0) {
+            hint_bookingTel_empty.classList.add("display");
+            hint_bookingTel_short.classList.remove("display");
+            dataOK = false;
+        } else if (tel.length < 8) {
+            hint_bookingTel_empty.classList.remove("display");
+            hint_bookingTel_short.classList.add("display");
+            dataOK = false;
+        } else {
+            hint_bookingTel_empty.classList.remove("display");
+            hint_bookingTel_short.classList.remove("display");
+        }
 
-    const after2MonthDate = new Date();
-    after2MonthDate.setMonth(todayDate.getMonth() + 2);
+    } 
 
     if (date === "") {
         hint_bookingDate_empty.classList.add("display");
-        hint_bookingDate_invalid.classList.remove("display");
-        hint_bookingDate_far.classList.remove("display");
-        dataOK = false;
-    } else if (dateStr < todayDate) {
-        hint_bookingTableDate_empty.classList.remove("display");
-        hint_bookingDate_invalid.classList.add("display");
-        hint_bookingDate_far.classList.remove("display");
-        dataOK = false;
-    } else if (dateStr > after2MonthDate) {
-        hint_bookingTableDate_empty.classList.remove("display");
-        hint_bookingDate_invalid.classList.remove("display");
-        hint_bookingDate_far.classList.add("display");
         dataOK = false;
     } else {
-        hint_bookingTableDate_empty.classList.remove("display");
-        hint_bookingDate_invalid.classList.remove("display");
-        hint_bookingDate_far.classList.remove("display");
+        hint_bookingDate_empty.classList.remove("display");
     }
 
     const timeSelected = timeToMinutes(startTime);
@@ -143,11 +200,37 @@ bookingTableFormButton.addEventListener("click", function(e) {
         hint_bookingNoAdultNoElderly.classList.remove("display");
     }
 
+    const guestNo = minorNo + adultNo + elderlyNo;
+
     if (wheelchair === "") {
         hint_bookingWheelchair_empty.classList.add("display");
         dataOK = false;
     } else {
         hint_bookingWheelchair_empty.classList.remove("display");
+    }
+
+    const floorTypeOption = bookingTableForm.querySelector("#booking_table_type_floor");
+    const highTopTypeOption = bookingTableForm.querySelector("#booking_table_type_highTop");
+
+    if (wheelchair === "YES" || elderlyNo > 0) {
+        floorTypeOption.classList.remove("display");
+        highTopTypeOption.classList.remove("display");
+    } else if (wheelchair === "NO") {
+        floorTypeOption.classList.add("display");
+        highTopTypeOption.classList.add("display");
+    } else if (minorNo > 0 || guestNo > 6) {
+        floorTypeOption.classList.add("display");
+        highTopTypeOption.classList.remove("display");
+    } else {
+        floorTypeOption.classList.add("display");
+        highTopTypeOption.classList.add("display");
+    }
+
+    if (typeSelected === null) {
+        hint_bookingType_empty.classList.add("display");
+        dataOK = false;
+    } else {
+        hint_bookingType_empty.classList.remove("display");
     }
 
     if (agreeRules === null) {
@@ -158,16 +241,26 @@ bookingTableFormButton.addEventListener("click", function(e) {
     }
 
     if (dataOK) {
-        //bookingTableForm.submit();
+        bookingTableForm.submit();
 
-        console.log("Date: " + date);
-        console.log("Start Time:" + startTime);
-        console.log("With: " + withSelected);
-        console.log("Number of Minor Guest: " + minorNo);
-        console.log("Number of Adult Guest: " + adultNo);
-        console.log("Number of Elderly Guest: " + elderlyNo);
-        console.log("Description: " + description);
-        console.log("Agree Rule? " + agreeRules);
+        //window.location.href = "../Customer/booking_table.html";
+
+        //if (login === false) {
+        //    console.log("Name: " + nameEntered);
+        //    console.log("Tel: " + tel);
+        //    console.log("Email: " + email);
+        //}
+
+        //console.log("Date: " + date);
+        //console.log("Start Time:" + startTime);
+        //console.log("With: " + withSelected);
+        //console.log("Number of Minor Guest: " + minorNo);
+        //console.log("Number of Adult Guest: " + adultNo);
+        //console.log("Number of Elderly Guest: " + elderlyNo);
+        //console.log("Wheelchair: " + wheelchair);
+        //console.log("Table Type: " + typeSelected);
+        //console.log("Description: " + description);
+        //console.log("Agree Rule? " + agreeRules);
     }
 
 })

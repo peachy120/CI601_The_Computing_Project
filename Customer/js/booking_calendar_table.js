@@ -1,3 +1,5 @@
+// Show calendar
+
 const tableCalendar = document.querySelector("#booking_table_calendar");
 
 const todayDate = new Date();
@@ -8,6 +10,11 @@ let currentMonth = todayDate.getMonth();
 const lastMonthButton = document.querySelector("#last_month");
 const currentMonthLabel = document.querySelector(".current_month");
 const nextMonthButton = document.querySelector("#next_month");
+
+const selectedBookingDate = document.querySelector("#booking_table_date");
+const displayBookingDate = document.querySelector("#selected_booking_table_date");
+//const selectedBookingStartTime = document.querySelector("#booking_table_startTime");
+//const displaySookingStartTime = document.querySelector("#selected_booking_table_startTime");
 
 const maxDate = new Date(todayDate.getFullYear(), todayDate.getMonth() + 2, todayDate.getDate());
 
@@ -32,16 +39,13 @@ lastMonthButton.addEventListener("click", function(e) {
     
 });
 
-console.log("after last month button");
-
-
 const maxMonth = new Date(todayDate.getFullYear(), todayDate.getMonth() + 2, 1);
 
 nextMonthButton.addEventListener("click", function(e) {
 
     e.preventDefault();
 
-    const nextMonth = new Date(currentYear, currentMonth, 1);
+    const nextMonth = new Date(currentYear, currentMonth + 1, 1);
 
     if (nextMonth <= maxMonth) {
 
@@ -57,8 +61,6 @@ nextMonthButton.addEventListener("click", function(e) {
     
 });
 
-console.log("after next month button");
-
 function updateNavigationButtons() {
     const thisMonth = new Date(currentYear, currentMonth, 1);
 
@@ -70,15 +72,9 @@ function updateNavigationButtons() {
     nextMonthButton.disabled = thisMonth.getTime() === maximumMonth.getTime();
 }
 
-console.log("after function update navigation buttons");
-
-
 createTableCalendar(currentYear, currentMonth);
-console.log("after create create table calendar");
 
-function createTableCalendar(year, month, day) {
-
-    console.log("Inside funcyion create table calendar");
+function createTableCalendar(year, month) {
 
     tableCalendar.textContent = "";
 
@@ -121,15 +117,22 @@ function createTableCalendar(year, month, day) {
 
         todayDate.setHours(0,0,0,0);
 
-        const maxDate = new Date(todayDate.getFullYear, todayDate.getMonth() + 2, todayDate.getDate());
+        const maxDate = new Date(todayDate.getFullYear(), todayDate.getMonth() + 2, todayDate.getDate());
         
         if (selectedDate < todayDate) {
             datebutton.disabled = true;
         } else if (selectedDate > maxDate) {
             datebutton.disabled = true;
         } else {
-            datebutton.addEventListener("click", function() {
-                loadAvabililty(selectedDate);
+            datebutton.addEventListener("click", async function() {
+
+                const selectedDateInymd = `${year}/${month + 1}/${calendarDay}`;
+                //const selectedDateInymd = selectedDate.toLocaleDateString("en-GB", {year: 'numeric', month: '2-digit', day: '2-digit'});
+                selectedBookingDate.value = selectedDateInymd;
+
+                displayBookingDate.textContent = selectedDateInymd;
+
+                await loadAvabililty(selectedDate);
             });
         }
 
@@ -149,8 +152,12 @@ function createTableCalendar(year, month, day) {
     updateNavigationButtons();
 
 }
-console.log("after function create table calendar")
 
+// Show available time slots
+
+//const selectedTimeInhis = ;
+
+// Show remaining available table with cats and dogs
 
 let maxCapacityForCat = 52;
 let maxCapacityForDog = 41;
@@ -158,7 +165,7 @@ let maxCapacityForDog = 41;
 const remainTableWithCat = document.querySelector("#remain_table_with_cat");
 const remainTableWithDog = document.querySelector("#remain_table_with_dog");
 
-async function loadAvabililty(selecedDate) {
+async function loadAvabililty(selectedDate) {
 
     let tableBookedWithCat = 0;
     let tableBookedWithDog = 0;
@@ -168,7 +175,7 @@ async function loadAvabililty(selecedDate) {
 
     try {
 
-        const response = await fetch(`../Customer/php/booking_calendar_table.php?date=${selecedDate}`, {
+        const response = await fetch(`../Customer/php/booking_calendar_table.php?date=${selectedDate}`, {
             credentials: "include"
         })
 
@@ -192,5 +199,3 @@ async function loadAvabililty(selecedDate) {
     } 
 
 }
-
-console.log("after async function locad avability");

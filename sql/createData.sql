@@ -14,7 +14,7 @@ VALUES
     (memberID, "title", "firstname", "lastname", "dateOfBirth", "email", "tel", "tier", "username", "password", "joinedDate"),
 
 -- tFloor --
-INSERT INTO tFloor (floor, for, capacity, accessibility, price)
+INSERT INTO tFloor (floor, floorfor, capacity, accessibility, price)
 VALUES
     (0, "DOG", 64, "WHEEL-ELDERLY-FRIENDLY", 400),
     (1, "DOG", 56, "WHEEL-ELDERLY-FRIENDLY", 350),

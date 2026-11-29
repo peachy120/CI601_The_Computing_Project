@@ -61,13 +61,13 @@ input[type="time"] {
 }
 
 .radio_option {
-    width: 10px;
-    height: 10px;
     accent-color: #8c74a5;
     display: flex;
     align-items: center;
     gap: 8px;
     white-space: nowrap;
+    flex-wrap: wrap;
+    box-sizing: border-box;
 }
 
 .checkbox_option {
@@ -166,6 +166,7 @@ Pad
 
     form label {
         display: inline;
+        grid-column: 1;
     }
 
     .description {        
@@ -203,6 +204,18 @@ Pad
 
     .rule {
         grid-column: 1 / span 2;
+    }
+
+    .hide_when_login {
+
+        label {
+            grid-column: 1;
+        }
+
+        input {
+            grid-column: 2;
+        }
+
     }
 }
 

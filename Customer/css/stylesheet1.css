@@ -482,6 +482,14 @@ main {
     justify-self: center;
 }
 
+.hide_when_login {
+    display: none;
+}
+
+.hide_when_login.display {
+    display: contents;
+}
+
 /*---------- content_container ----------*/
 .content_container {
     width: 100%;
