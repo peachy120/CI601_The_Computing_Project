@@ -4,23 +4,28 @@ session_start();
 
 require 'database.php';
 
+header("Content-Type: application/json");
 
 $login = false;
 
-if (!isset($_SESSION['memberID'])) {
-    $login = false;
-    json_encode(["error" => "not_logged_in"]);
-    //exit;
-} else {
-    $login = true;
-    $memberID = $_SESSION['memberID'];
-}
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        
+    if (!isset($_SESSION['memberID'])) {
+        $login = false;
+        echo json_encode(["error" => "not_logged_in"]);
+    } else {
+        $login = true;
+        echo json_encode(["login" => "true"]);
+    }
 
+    exit;
+
+}
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    if ($login === true) {
-        $id = $memberID;
+    if (isset($_SESSION['memberID'])) {
+        $id = $_SESSION['memberID'];
         $name = null;
         $tel = null;
         $email = null;
@@ -65,6 +70,4 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
 }
-
-header("Content-Type: application/json");
 ?>

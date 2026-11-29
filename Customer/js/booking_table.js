@@ -3,21 +3,26 @@ const bookingTableForm = document.querySelector("#booking_table_form");
 
 const bookingTableNonMemberQuestion = bookingTableForm.querySelector("#booking_table_non_member_question");
 
-fetch("../Customer/php/booking_table.php", {
-    credentials: "include"
-})
-    .then (response => response.json())
-    .then (data => {
-        if (data.error === "not_logged_in") {
-            console.log("not logged in");
-            login = false;
-            bookingTableNonMemberQuestion.classList.add("display");
-        } else {
-            console.log("member is logged in");
-            login = true;
-            bookingTableNonMemberQuestion.classList.remove("display");  
-        }
+window.addEventListener("load", async function() {
+
+    const response  = await fetch("../Customer/php/booking_table.php", {
+        credentials: "include"
     })
+
+    const data = await response.json();
+
+    if (data.error === "not_logged_in") {
+        console.log("not logged in");
+        login = false;
+        bookingTableNonMemberQuestion.classList.add("display");
+    } else if (data.login === "true") {
+        console.log("member is logged in");
+        login = true;
+        bookingTableNonMemberQuestion.classList.remove("display");  
+    }
+
+})
+
 
 const bookingName = bookingTableForm.querySelector("#booking_table_name");
 const bookingTel = bookingTableForm.querySelector("#booking_table_tel");
